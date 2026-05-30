@@ -1,0 +1,27 @@
+# 环境变量文件
+.env
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 数据目录（Docker 卷）
+openwebui_data/
+ollama_data/
+chroma_db/
+faiss_index/
+
+# 日志文件
+*.log
+
+# 虚拟环境
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# 临时文件
+*.bak
+*.tmp

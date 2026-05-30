@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: .
+    container_name: circuit-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app.py:/app/app.py
+      - ./workflows.py:/app/workflows.py
+    restart: unless-stopped
+
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    ports:
+      - "3000:8080"
+    volumes:
+      - ./openwebui_data:/app/backend/data
+    environment:
+      - WEBUI_NAME=电路基础智能助教
+      - HF_ENDPOINT=https://hf-mirror.com
+    restart: unless-stopped
